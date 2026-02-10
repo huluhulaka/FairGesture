@@ -1,0 +1,191 @@
+Asset 4 — Interpretive Checklist for Diagnosing Perception Gap
+==============================================================
+
+Overview
+--------
+This asset provides a structured interpretive checklist to support diagnosis of
+Perception Gap (PG) after it has been identified through quantitative analysis
+and visual inspection. The checklist is intended to help analysts reason about
+why discrepancies arise between users’ self-evaluation and system recognition
+confidence.
+
+The checklist does not introduce new metrics or automated analysis. Instead, it
+supports human-in-the-loop auditing by translating numerical discrepancies into
+concrete, inspectable diagnostic hypotheses.
+
+
+Purpose and Intended Users
+--------------------------
+Purpose
+- To guide systematic interpretation of elevated or asymmetric PG values
+- To connect quantitative discrepancies with observable execution patterns
+- To reduce over-reliance on raw accuracy or confidence scores
+
+Intended Users
+- HCI and accessibility researchers conducting failure-mode analysis
+- Developers auditing gesture-based interaction systems
+- Reviewers assessing whether reported metrics are meaningfully interpreted
+
+
+How to Use This Checklist
+-------------------------
+The checklist is intended to be applied after cases of interest have been
+identified:
+
+1. Compute Perception Gap using Asset 1.
+2. Localize disparities using heatmap-based inspection (Asset 2).
+3. Inspect representative trials using trajectory or landmark visualization
+   (Asset 3).
+4. Apply the checklist below to interpret observed patterns.
+
+The checklist structures analyst reasoning; it does not assign diagnoses or
+produce labels automatically.
+
+
+Interpretive Dimensions and Diagnostic Questions
+------------------------------------------------
+
+1. Execution Amplitude and Strength
+Observed patterns:
+- Motion is present but smaller than expected
+- Correct directional movement with reduced range
+
+Diagnostic questions:
+- Is the user executing the intended movement with reduced amplitude?
+- Does the recognition pipeline assume a minimum displacement threshold?
+- Is PG positive (user confident, system uncertain) in these cases?
+
+Interpretation:
+- Likely reflects a thresholding or sensitivity assumption rather than user
+  misunderstanding.
+
+
+2. Directional Consistency
+Observed patterns:
+- Movement occurs in an opposite or unintended direction
+- Direction varies across repetitions
+
+Diagnostic questions:
+- Is directionality stable within a trial?
+- Does the system assume a canonical direction?
+- Are compensatory movements observed in adjacent regions?
+
+Interpretation:
+- Elevated PG may indicate directional bias or asymmetric motor control rather
+  than random noise.
+
+
+3. Temporal Stability and Timing
+Observed patterns:
+- Delayed onset or offset
+- Slow or segmented execution
+
+Diagnostic questions:
+- Does the system rely on temporal windows tuned to faster execution?
+- Are false negatives clustered around prolonged motions?
+
+Interpretation:
+- PG may arise from temporal mismatch between valid execution and system timing
+  assumptions.
+
+
+4. Region Shift and Compensation
+Observed patterns:
+- Weak activation in the intended region
+- Stronger activation in adjacent regions
+
+Diagnostic questions:
+- Is the user compensating using alternative muscles or regions?
+- Does the system attend narrowly to a predefined region of interest?
+
+Interpretation:
+- The system may not tolerate compensatory strategies despite clear user intent.
+
+
+5. Co-activation and Isolation Constraints
+Observed patterns:
+- Multiple regions activate together
+- Isolated activation is difficult or impossible
+
+Diagnostic questions:
+- Do gesture definitions require isolation of a single region?
+- Is co-activation consistent across trials or users?
+
+Interpretation:
+- PG reflects overly strict gesture definitions rather than execution error.
+
+
+6. Intra-user versus Inter-user Consistency
+Observed patterns:
+- A single user is internally consistent but differs from others
+- Group-level PG is driven by systematic individual strategies
+
+Diagnostic questions:
+- Is variability primarily within a user or between users?
+- Would personalization reduce PG without altering task semantics?
+
+Interpretation:
+- PG suggests population-level misalignment rather than individual failure.
+
+
+7. Perception–Recognition Asymmetry
+Observed patterns:
+- High positive PG: users report successful execution but system confidence is low
+- High negative PG: system confidence is high while users report uncertainty
+
+Diagnostic questions:
+- Which side (user or system) is more stable across repetitions?
+- Is misalignment symmetric across groups or skewed?
+
+Interpretation:
+- PG asymmetry helps distinguish usability gaps from model overconfidence.
+
+
+Optional Use of Qualitative User-Reported Descriptions
+------------------------------------------------------
+Where available, analysts may complement trajectory inspection with qualitative
+user-reported descriptions of execution for the same trial or gesture.
+
+These descriptions may include brief accounts of how the user intended or
+attempted to execute the action. They are treated as contextual evidence only
+and are not coded, quantified, or used to compute Perception Gap.
+
+When combined with trajectory visualization, such descriptions can help
+distinguish between:
+- physically valid but weak or unstable execution,
+- compensatory strategies that feel intentional to the user,
+- cases where user confidence remains high despite atypical motion patterns.
+
+
+Relation to the Paper
+---------------------
+In the accompanying paper, similar interpretive reasoning was supported by
+qualitative user-reported descriptions of execution, collected alongside the
+quantitative measures.
+
+In this artifact, such descriptions are not required and are not analyzed. They
+are referenced only to clarify how Perception Gap interpretations in the paper
+were grounded, and to indicate that the checklist reflects analytic practices
+already applied in the reported study.
+
+
+Scope and Limitations
+---------------------
+- This checklist structures interpretation but does not replace expert judgment.
+- It does not prescribe fixes or design changes.
+- Multiple dimensions may apply to the same case.
+- The checklist should be used in conjunction with quantitative and visual
+  evidence.
+
+
+Role in the Audit Pipeline
+--------------------------
+Together with Assets 1–3, this checklist completes an auditing workflow:
+
+- Asset 1: Quantify perception–recognition discrepancy
+- Asset 2: Localize disparities across categories or groups
+- Asset 3: Inspect execution trajectories
+- Asset 4: Interpret and diagnose mismatch mechanisms
+
+The checklist operationalizes interpretive reasoning, making analysis more
+explicit, repeatable, and reviewable across datasets and systems.

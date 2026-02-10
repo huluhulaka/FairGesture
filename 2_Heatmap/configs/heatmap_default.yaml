@@ -1,0 +1,17 @@
+# required: which columns define the matrix
+rows: gesture_id
+cols: group
+value: pg_mean
+
+# optional: filtering
+min_cell_n: 3        # if n_trials exists, mask cells with n < min_cell_n
+dropna_rows: true
+
+# optional: sorting
+sort_rows_by: "difference"      # none | mean | difference
+difference_ref_col: null        # e.g., "control" if cols are groups
+
+# plotting
+annotate: true
+annotate_fmt: ".2f"
+dpi: 300

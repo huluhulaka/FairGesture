@@ -1,0 +1,27 @@
+# FaceMesh detection
+max_num_faces: 1
+refine_landmarks: true
+min_detection_confidence: 0.5
+min_tracking_confidence: 0.5
+
+# Rendering mode: "mesh" draws tessellation+contours; "points" draws only points
+draw_mode: "mesh"
+draw_tesselation: true
+draw_contours: true
+draw_irises: false
+
+# Optional: additionally highlight selected keypoint sets (indices in MediaPipe Face Mesh)
+highlight_keypoints: true
+keypoint_sets:
+  mouth_corners: [61, 291]
+  eyelids: [159, 145, 386, 374]
+  brows: [70, 300]
+  jaw: [152]
+
+# Output controls
+write_overlay_frames: false
+write_landmarks_table: true
+landmarks_format: "csv"   # "csv" or "parquet"
+
+# Optional annotation from meta table
+annotate_from_meta: true

@@ -1,0 +1,4 @@
+self_eval_min: 1
+self_eval_max: 8
+strict: true          # true: acc_conf/self_eval 超范围就报错
+drop_na: true         # true: self_eval 或 acc_conf 缺失就丢弃该行
