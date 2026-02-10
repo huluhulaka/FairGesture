@@ -7,7 +7,7 @@ paper *Beyond Accuracy: Auditing Allocative Harms in Facial-Gesture Recognition 
 
 The assets support systematic diagnosis of perception–recognition mismatch in
 gesture-based interaction systems, with a particular focus on accessibility and
-motor-impaired users. All assets are **gesture-agnostic** and can be applied to
+motor-impaired users. All assets are gesture-agnostic and can be applied to
 different gesture sets, recognition models, and application domains.
 
 ---
